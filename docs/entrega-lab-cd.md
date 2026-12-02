@@ -25,8 +25,8 @@
 
 | Qué | Enlace |
 |---|---|
-| Repositorio en el tag `lab-cd` | https://github.com/<usuario>/api-tareas/tree/lab-cd |
-| Imagen en GHCR con el tag del SHA (paquete con visibilidad pública) | <enlace al paquete en GHCR> |
+| Repositorio en el tag `lab-cd` | https://github.com/<FelipePerezOviedo93>/api-tareas/tree/lab-cd |
+| Imagen en GHCR con el tag del SHA (paquete con visibilidad pública) | <https://github.com/FelipePerezOviedo93/api-tareas-clase/pkgs/container/api-tareas-clase> |
 | Ejecución completa en verde, con la aprobación de producción | <https://github.com/FelipePerezOviedo93/api-tareas-clase/actions/runs/46760664786> |
 | Ejecución con la versión defectuosa: staging en rojo y producción sin correr | <https://github.com/FelipePerezOviedo93/api-tareas-clase/actions/runs/45531927830> |
 | Ejecución del rollback | <https://github.com/FelipePerezOviedo93/api-tareas-clase/actions/runs/45534102417/job/138936338683> |
@@ -37,7 +37,8 @@ La sección **Despliegue y rollback** del `README.md` tiene (marcar con `x` cuan
 
 - ### [x] El tamaño de la imagen con `python:3.12` y con `python:3.12-slim`, y la elección.
 
-slim: 45.5
+* python:3.12: 414MB
+* python:3.12-slim 45.5MB
 Se ha seleccionado la opcion slim, ya que es una imagen mucho mas pequena, y solo tiee Python
 
 
