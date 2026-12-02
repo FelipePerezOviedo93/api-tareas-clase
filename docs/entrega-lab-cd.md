@@ -37,6 +37,7 @@ La sección **Despliegue y rollback** del `README.md` tiene (marcar con `x` cuan
 
 - ### [x] El tamaño de la imagen con `python:3.12` y con `python:3.12-slim`, y la elección.
 
+slim: 45.5
 Se ha seleccionado la opcion slim, ya que es una imagen mucho mas pequena, y solo tiee Python
 
 
