@@ -10,5 +10,4 @@ venv
 htmlcov
 reportes
 tests
-docs
 .env

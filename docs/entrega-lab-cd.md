@@ -27,19 +27,45 @@
 |---|---|
 | Repositorio en el tag `lab-cd` | https://github.com/<usuario>/api-tareas/tree/lab-cd |
 | Imagen en GHCR con el tag del SHA (paquete con visibilidad pública) | <enlace al paquete en GHCR> |
-| Ejecución completa en verde, con la aprobación de producción | <enlace a la ejecución> |
-| Ejecución con la versión defectuosa: staging en rojo y producción sin correr | <enlace a la ejecución> |
-| Ejecución del rollback | <enlace a la ejecución> |
+| Ejecución completa en verde, con la aprobación de producción | <https://github.com/FelipePerezOviedo93/api-tareas-clase/actions/runs/46760664786> |
+| Ejecución con la versión defectuosa: staging en rojo y producción sin correr | <https://github.com/FelipePerezOviedo93/api-tareas-clase/actions/runs/45531927830> |
+| Ejecución del rollback | <https://github.com/FelipePerezOviedo93/api-tareas-clase/actions/runs/45534102417/job/138936338683> |
 
 ## 2. Lo que está en el README
 
 La sección **Despliegue y rollback** del `README.md` tiene (marcar con `x` cuando esté):
 
-- [ ] El tamaño de la imagen con `python:3.12` y con `python:3.12-slim`, y la elección.
-- [ ] La justificación de cada línea del `.dockerignore`.
-- [ ] Cómo saber de qué commit salió una imagen.
-- [ ] Cuándo conviene el rollback y cómo se lanza.
+- ### [x] El tamaño de la imagen con `python:3.12` y con `python:3.12-slim`, y la elección.
+
+Se ha seleccionado la opcion slim, ya que es una imagen mucho mas pequena, y solo tiee Python
+
+
+- ### - [x] La justificación de cada línea del `.dockerignore`.
+
+
+.git: excluye archivos de configuracion de GitHub
+.github: excluye archivos de configuracion de GitHub 
+.venv: excluye entornos virtuales 
+venv: excluye entornos virtuales
+**/__pycache__: excluye archivos temporales de Python
+**/*.pyc: excluye extensiones .pvc
+.pytest_cache: excluye cache del archivo anteriormente mencionados
+.ruff_cache: exluye cache de ruff
+.coverage: excluye partes de codigo ejecutadas por las pruebas coverage
+htmlcov: exclue reporte de coberturas en formato HTML
+reportes: exluye el directorio reportes
+tests: exclueye el directorio tests
+.env: exclue archivo de variables de entorno
+
+- ### - [x] Cómo saber de qué commit salió una imagen.
+
+Puedo utilizar la terminal, con commandos tales como `git log --oneline` puedo ver los diferentes sha de los commits, y con el commando `git log --format="%H %s"` se puede ver el sha completo
+La inyeccion de este sha, se realiza en el Rollback, y esta definido en el job rollback
+
+- ### - [x] Cuándo conviene el rollback y cómo se lanza.
+
+El roolback se lanza cuando se ha detectado un error en algunos de los pipelines durante la ejecucion. Y se utiliza el sha del ultimo commit, no de merge a main, sino del ultimo que fue ejecutado de forma exitosa 
 
 ## 3. Uso de IA
 
-<Qué herramienta se usó y para qué, en una línea, o "No se usó IA".>
+<"No se usó IA".>
